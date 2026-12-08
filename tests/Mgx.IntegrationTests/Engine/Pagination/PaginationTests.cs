@@ -52,8 +52,10 @@ public class PaginationTests
         Assert.Equal(1, handler.RequestCount); // Only 1 page fetched
     }
 
-    [Fact]
-    public async Task PageIterator_CapturesODataCount()
+    [Theory]
+    [InlineData("?$count=true")]
+    [InlineData("?$filter=a&%24count=True")]
+    public async Task PageIterator_CapturesODataCount(string query)
     {
         var handler = new MockHttpHandler();
         handler.QueueResponse(HttpStatusCode.OK, """
@@ -69,7 +71,7 @@ public class PaginationTests
 
         long? capturedCount = null;
         await foreach (var item in iterator.StreamAllWithCountAsync(
-            "https://graph.microsoft.com/v1.0/users",
+            "https://graph.microsoft.com/v1.0/users" + query,
             maxItems: 0,
             onCount: c => capturedCount = c))
         {
