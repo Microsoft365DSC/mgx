@@ -1,5 +1,11 @@
 ﻿# Changelog
 
+## 2.1.11
+
+### Fixed
+
+- Fixed a false `Graph reported 100 items but only 57 were returned` warning on Intune collections. Intune returns `@odata.count` on every page, containing the number of items read for that page before `$filter` ran. The count is now only used when requested with `$count=true`.
+
 ## 2.1.10
 
 ### Fixed

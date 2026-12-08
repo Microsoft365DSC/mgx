@@ -33,8 +33,8 @@ public sealed class PageIterator
     }
 
     /// <summary>
-    /// Stream items and also capture @odata.count from the first page.
-    /// Supports resume via optional <paramref name="resume"/> state.
+    /// Stream items and also capture @odata.count from the first page, when it was requested
+    /// with $count=true. Supports resume via optional <paramref name="resume"/> state.
     /// Fires <paramref name="onPageComplete"/> after each page is fully yielded.
     /// </summary>
     /// <remarks>
@@ -57,7 +57,7 @@ public sealed class PageIterator
         long totalYielded = resume?.ItemsAlreadyCollected ?? 0;
         int skipOnFirstPage = resume?.SkipOnFirstPage ?? 0;
         bool isFirstPage = true;
-        bool countCaptured = false;
+        bool countCaptured = !RequestsCount(initialUrl);
         int consecutiveEmptyPages = 0;
         var seenNextLinks = new HashSet<string>(StringComparer.Ordinal) { nextLink };
 
@@ -129,5 +129,27 @@ public sealed class PageIterator
 
             onPageComplete?.Invoke(new PageCompletedInfo(nextLink));
         }
+    }
+
+    /// <summary>
+    /// Intune rejects $count=true but still returns @odata.count on every page. That value holds
+    /// the items the service read for the page before its filter ran, not the collection total.
+    /// </summary>
+    internal static bool RequestsCount(string url)
+    {
+        var queryStart = url.IndexOf('?');
+        if (queryStart < 0)
+            return false;
+
+        foreach (var option in url[(queryStart + 1)..].Split('&', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var pair = option.Split('=', 2);
+            if (pair.Length == 2
+                && string.Equals(Uri.UnescapeDataString(pair[0]), "$count", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(Uri.UnescapeDataString(pair[1]), "true", StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+
+        return false;
     }
 }

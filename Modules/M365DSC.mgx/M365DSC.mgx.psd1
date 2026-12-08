@@ -1,6 +1,6 @@
 ﻿@{
     RootModule        = 'M365DSC.mgx.psm1'
-    ModuleVersion     = '2.1.10'
+    ModuleVersion     = '2.1.11'
     GUID              = 'f978315f-75c0-48f5-b929-ca7a7757d1d2'
     Author            = 'Thomas Maillo Grome, Fabien Tschanz'
     CompanyName       = 'Mgx'
@@ -18,11 +18,7 @@
     # time with TypeLoadException when Get-MgxTelemetry is called.
     RequiredAssemblies = @('Mgx.Engine.dll')
 
-    <#
-    RequiredModules   = @(
-        @{ ModuleName = 'Microsoft.Graph.Authentication'; ModuleVersion = '2.10.0' }
-    )
-    #>
+    # RequiredModules   = @()
 
     CmdletsToExport   = @(
         'Invoke-MgxRequest'
@@ -49,8 +45,8 @@
             LicenseUri   = 'https://github.com/Microsoft365DSC/mgx/blob/main/LICENSE'
             ProjectUri   = 'https://github.com/Microsoft365DSC/mgx'
             ReleaseNotes = @'
-v2.1.10
-- Fixed Connect-IPPSSession failing when mgx was imported and Microsoft Graph was connected. The dependency resolver now only resolves assemblies shipped in the module's Dependencies folder.
+v2.1.11
+- Fixed a false count shortfall warning on Intune collections. @odata.count is now only used when requested with $count=true.
 '@
         }
     }
