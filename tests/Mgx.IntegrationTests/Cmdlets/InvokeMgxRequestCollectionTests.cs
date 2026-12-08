@@ -141,9 +141,23 @@ public class InvokeMgxRequestCollectionTests : IDisposable
 
         var result = host.Run(ps => ps.AddCommand("Invoke-MgxRequest")
             .AddParameter("Uri", "/users")
+            .AddParameter("Filter", "startsWith(displayName,'a')")
             .AddParameter("All"));
 
         Assert.NotEmpty(result.Warnings);
+    }
+
+    [Fact]
+    public void A_count_the_request_did_not_ask_for_raises_no_shortfall_warning()
+    {
+        using var host = new MgxTestHost(Json("""{ "@odata.count": 100, "value": [ { "id": "u1" } ] }"""));
+
+        var result = host.Run(ps => ps.AddCommand("Invoke-MgxRequest")
+            .AddParameter("Uri", "/deviceManagement/configurationPolicies?$filter=templateReference/templateFamily ne 'none'")
+            .AddParameter("All"));
+
+        Assert.Equal("u1", Id(Assert.Single(result.Output)));
+        Assert.DoesNotContain(result.Warnings, w => w.Contains("shortfall"));
     }
 
     [Fact]

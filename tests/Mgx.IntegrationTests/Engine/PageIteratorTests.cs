@@ -170,4 +170,21 @@ public class PageIteratorTests
         Assert.Equal(["u1", "u2"], ids);
         Assert.Equal(5, handler.RequestCount);
     }
+
+    [Fact]
+    public async Task A_count_the_request_did_not_ask_for_is_ignored()
+    {
+        // Intune shape: each page counts the items read before the filter, not the total
+        var handler = new StubHttpMessageHandler()
+            .EnqueueJson(System.Net.HttpStatusCode.OK, Page(1, 57, total: 100));
+        var (iterator, http) = NewIterator(handler);
+        using var _ = http;
+
+        var counts = new List<long>();
+        var ids = await IdsOf(iterator.StreamAllWithCountAsync(
+            Start + "?$filter=templateReference/templateFamily ne 'none'", 0, counts.Add, cancellationToken: Ct));
+
+        Assert.Equal(57, ids.Count);
+        Assert.Empty(counts);
+    }
 }
