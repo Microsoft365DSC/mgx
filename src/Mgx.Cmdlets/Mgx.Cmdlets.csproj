@@ -33,7 +33,7 @@
          resolver has only Dependencies/ to offer and nothing put it there. This reference is what
          puts it there, and one 10.0.x file answers both requests - a Resolving handler's answer
          is taken as given. ModuleAssemblyClosureTests pins the whole class of gap. -->
-    <PackageReference Include="System.IO.Pipelines" Version="10.0.11" GeneratePathProperty="true" PrivateAssets="all" />
+    <PackageReference Include="System.IO.Pipelines" Version="10.0.16" GeneratePathProperty="true" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

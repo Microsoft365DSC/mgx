@@ -1,5 +1,11 @@
 ﻿# Changelog
 
+## 2.1.12
+
+### Changed
+
+- Updated Polly.Core to 8.9.1, and System.Threading.RateLimiting and System.IO.Pipelines to 10.0.16.
+
 ## 2.1.11
 
 ### Fixed
