@@ -1,6 +1,6 @@
 ﻿@{
     RootModule        = 'M365DSC.mgx.psm1'
-    ModuleVersion     = '2.1.11'
+    ModuleVersion     = '2.1.12'
     GUID              = 'f978315f-75c0-48f5-b929-ca7a7757d1d2'
     Author            = 'Thomas Maillo Grome, Fabien Tschanz'
     CompanyName       = 'Mgx'
@@ -45,8 +45,8 @@
             LicenseUri   = 'https://github.com/Microsoft365DSC/mgx/blob/main/LICENSE'
             ProjectUri   = 'https://github.com/Microsoft365DSC/mgx'
             ReleaseNotes = @'
-v2.1.11
-- Fixed a false count shortfall warning on Intune collections. @odata.count is now only used when requested with $count=true.
+v2.1.12
+- Updated Polly.Core to 8.9.1, and System.Threading.RateLimiting and System.IO.Pipelines to 10.0.16.
 '@
         }
     }
